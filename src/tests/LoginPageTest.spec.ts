@@ -1,11 +1,6 @@
-import { test } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
+import { test } from '../fixtures/pagesFixtures';
 
-
-
-test('Validate Login Flow', async ({ page }) => {
-
-    const loginPage = new LoginPage(page);
+test('Validate Login Flow',{tag:['@smoke']}, async ({ loginPage }) => {
     await loginPage.navigateToLoginPage();
     await loginPage.clickOnLoginViaUsername();
     await loginPage.enterUserNameAndPassword();
